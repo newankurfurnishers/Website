@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
 export default function CategoryPage({ params }: PageProps<"/products/[slug]">) {
   // Await params inside Suspense so the shell stays instant (Partial Prefetching).
   return (
-    <Suspense fallback={<div className="min-h-[46svh] bg-forest" aria-hidden="true" />}>
+    <Suspense fallback={<div className="min-h-screen bg-forest" aria-hidden="true" />}>
       <CategoryContent params={params} />
     </Suspense>
   );

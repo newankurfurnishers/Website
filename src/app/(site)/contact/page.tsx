@@ -54,6 +54,13 @@ export default async function ContactPage() {
           )}
 
           <div>
+            <h2 className="font-display text-xl">Opening hours</h2>
+            <p className="mt-2 text-forest/80">
+              {settings.store_hours ?? "Monday to Saturday · 10:30 AM – 8:00 PM"}
+            </p>
+          </div>
+
+          <div>
             <h2 className="font-display text-xl">Call us</h2>
             <ul className="mt-2 space-y-1">
               {settings.phones.map((p) => (

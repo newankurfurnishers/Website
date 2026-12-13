@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryBanner } from "@/components/enquiry-banner";
-import { ProductFilter } from "@/components/product-filter";
-import { getCategories, getElements, getSections } from "@/lib/content";
+import { ProductGallery } from "@/components/product-gallery";
+import { getCategories, getSections } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -15,12 +15,16 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function ProductsPage() {
-  const [categories, elements, sections] = await Promise.all([
-    getCategories(),
-    getElements(),
-    getSections("products"),
-  ]);
+  const [categories, sections] = await Promise.all([getCategories(), getSections("products")]);
   const intro = sections.intro;
+
+  const items = categories.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    description: c.intro ?? c.tagline ?? "",
+    image: c.hero_image_url,
+    imageAlt: c.hero_image_alt || c.name,
+  }));
 
   return (
     <>
@@ -31,14 +35,11 @@ export default async function ProductsPage() {
         </h1>
         <p className="mt-6 max-w-[58ch] text-lg text-forest/75">
           {intro?.body ??
-            "Curtains, flooring, wallpaper, mattresses, rugs, furniture and more — every category measured, supplied and fitted by our own team. Filter by one of the five elements, or browse the full range."}
+            "Curtains, flooring, wallpaper, mattresses, rugs, furniture and more — every category measured, supplied and fitted by our own team. Swipe through the range, or tap a category to see more."}
         </p>
 
         <div className="mt-12">
-          <ProductFilter
-            categories={categories}
-            elements={elements.map((e) => ({ slug: e.slug, name: e.name }))}
-          />
+          <ProductGallery items={items} />
         </div>
       </section>
 

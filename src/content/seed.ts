@@ -9,13 +9,15 @@ export const settings: SiteSettings = {
   business_name: "New Ankur Furnishers",
   tagline: "Your Home, Your Story!",
   established_year: 1984,
-  phones: ["+91 93343 31429", "+91 70915 94907", "+91 80179 69914"],
-  whatsapp: "+919334331429",
+  phones: ["+91 80179 69914"],
+  whatsapp: "+918017969914",
   email: null,
   address: "Saket Tower, S.P. Verma Road, Patna 800001, Bihar",
-  map_embed_url: null,
-  instagram_url: "https://www.instagram.com/new.ankur.furnishers/",
+  map_embed_url:
+    "https://www.google.com/maps?q=New+Ankur+Furnishers,+S.P.+Verma+Road,+Patna,+Bihar+800001&output=embed",
+  instagram_url: "https://www.instagram.com/newankurfurnishers",
   facebook_url: null,
+  store_hours: "Monday to Saturday · 10:30 AM – 8:00 PM",
   seo_title: "Home Furnishings & Interiors in Patna | New Ankur Furnishers",
   seo_description:
     "Patna's trusted home furnishing house since 1984. Curtains, blinds, flooring, wallpaper, mattresses, rugs and furniture — measured and fitted by our own team, for homes and businesses alike.",
@@ -452,7 +454,7 @@ export const sections: PageSection[] = [
     page: "products", key: "intro", label: "Products: intro", sort: 1,
     eyebrow: "What we do",
     heading: "Everything your space needs.",
-    body: "Curtains, flooring, wallpaper, mattresses, rugs, furniture and more — every category measured, supplied and fitted by our own team. Filter by one of the five elements, or browse the full range.",
+    body: "Curtains, flooring, wallpaper, mattresses, rugs, furniture and more — every category measured, supplied and fitted by our own team. Swipe through the range, or tap a category to see more.",
   },
   {
     page: "blog", key: "intro", label: "Blog: intro", sort: 1,

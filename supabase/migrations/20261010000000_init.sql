@@ -47,6 +47,7 @@ create table public.site_settings (
   map_embed_url text,
   instagram_url text,
   facebook_url text,
+  store_hours text,
   seo_title text,
   seo_description text,
   updated_at timestamptz not null default now()

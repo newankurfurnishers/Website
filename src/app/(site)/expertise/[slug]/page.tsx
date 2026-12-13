@@ -30,7 +30,7 @@ export async function generateMetadata({
 export default function SectorPage({ params }: PageProps<"/expertise/[slug]">) {
   // Await params inside Suspense so the shell stays instant (Partial Prefetching).
   return (
-    <Suspense fallback={<div className="min-h-[46svh] bg-forest" aria-hidden="true" />}>
+    <Suspense fallback={<div className="min-h-screen bg-forest" aria-hidden="true" />}>
       <SectorContent params={params} />
     </Suspense>
   );

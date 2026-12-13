@@ -67,6 +67,7 @@ export function StoryBloom({
 
     let raf = 0;
     let grown = 0;
+    let started = false;
 
     const frame = () => {
       ctx.fillStyle = "rgba(230,217,198,0.16)"; // stone trail fade
@@ -76,34 +77,70 @@ export function StoryBloom({
       raf = requestAnimationFrame(frame);
     };
 
-    const onMove = (e: MouseEvent) => {
+    const point = (clientX: number, clientY: number) => {
       const rect = section.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      mouse.x = clientX - rect.left;
+      mouse.y = clientY - rect.top;
       mouse.active = true;
     };
+    const onMove = (e: MouseEvent) => point(e.clientX, e.clientY);
     const onLeave = () => {
+      mouse.active = false;
+    };
+    const onTouch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) point(t.clientX, t.clientY);
+    };
+    const onTouchEnd = () => {
       mouse.active = false;
     };
 
     resize();
-    if (reduced) {
-      // Draw a single full-grown tree, no animation or interaction.
-      ctx.fillStyle = "#e6d9c6";
-      ctx.fillRect(0, 0, w, h);
-      drawBranch(w / 2, h, -Math.PI / 2, h / 5, 0, maxDepth);
-    } else {
+
+    // Start the growth only once the section scrolls into view, so it is seen
+    // growing (on mobile it would otherwise finish off-screen) and is measured
+    // at its real size.
+    const start = () => {
+      if (started) return;
+      started = true;
+      resize();
+      if (reduced) {
+        ctx.fillStyle = "#e6d9c6";
+        ctx.fillRect(0, 0, w, h);
+        drawBranch(w / 2, h, -Math.PI / 2, h / 5, 0, maxDepth);
+        return;
+      }
+      grown = 0;
       frame();
-      window.addEventListener("resize", resize);
-      section.addEventListener("mousemove", onMove);
-      section.addEventListener("mouseleave", onLeave);
-    }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          start();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(section);
+
+    window.addEventListener("resize", resize);
+    section.addEventListener("mousemove", onMove);
+    section.addEventListener("mouseleave", onLeave);
+    section.addEventListener("touchstart", onTouch, { passive: true });
+    section.addEventListener("touchmove", onTouch, { passive: true });
+    section.addEventListener("touchend", onTouchEnd, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener("resize", resize);
       section.removeEventListener("mousemove", onMove);
       section.removeEventListener("mouseleave", onLeave);
+      section.removeEventListener("touchstart", onTouch);
+      section.removeEventListener("touchmove", onTouch);
+      section.removeEventListener("touchend", onTouchEnd);
     };
   }, []);
 

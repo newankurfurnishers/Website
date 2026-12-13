@@ -47,6 +47,10 @@ export async function updateSettings(
 
   if (error) return { status: "error", message: "Couldn't save. Please try again." };
 
+  // store_hours lives in a column added after the initial migration; update it
+  // separately so saving still works on databases that haven't added it yet.
+  await supabase.from("site_settings").update({ store_hours: str("store_hours") }).eq("id", 1);
+
   updateTag("content");
   return { status: "success", message: "Saved. Live on the site now." };
 }

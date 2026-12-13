@@ -11,6 +11,7 @@ export type SiteSettings = {
   map_embed_url: string | null;
   instagram_url: string | null;
   facebook_url: string | null;
+  store_hours: string | null;
   seo_title: string | null;
   seo_description: string | null;
 };

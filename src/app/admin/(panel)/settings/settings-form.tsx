@@ -23,6 +23,12 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
           defaultValue={settings.established_year}
         />
         <Field label="Address" name="address" defaultValue={settings.address} />
+        <Field
+          label="Store timings"
+          name="store_hours"
+          defaultValue={settings.store_hours}
+          hint="Shown in the enquiry section, e.g. Monday to Saturday · 10:30 AM – 8:00 PM"
+        />
       </section>
 
       <section className="grid gap-4 rounded-xl bg-white p-6">
