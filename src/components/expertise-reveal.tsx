@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
 import type { Sector } from "@/content/types";
 
 const CLIPS = ["clip-grid", "clip-mosaic", "clip-panels"];
@@ -15,11 +15,13 @@ export function ExpertiseReveal({ sectors }: { sectors: Sector[] }) {
   }));
 
   const [active, setActive] = useState(0);
+  const [canHover, setCanHover] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<SVGImageElement>(null);
   const groupRef = useRef<SVGGElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const reducedRef = useRef(false);
+  const hoverRef = useRef(true);
 
   const createLoop = (index: number) => {
     const item = items[index];
@@ -29,7 +31,9 @@ export function ExpertiseReveal({ sectors }: { sectors: Sector[] }) {
     imageRef.current?.setAttribute("href", item.image_url);
     groupRef.current?.setAttribute("clip-path", `url(#${item.clipId})`);
 
-    if (reducedRef.current) {
+    // Touch devices (and reduced-motion) show the selected image statically so
+    // it stays visible as the user taps through the sectors.
+    if (reducedRef.current || !hoverRef.current) {
       gsap.set(selector, { scale: 1, transformOrigin: "50% 50%" });
       return;
     }
@@ -50,6 +54,9 @@ export function ExpertiseReveal({ sectors }: { sectors: Sector[] }) {
 
   useEffect(() => {
     reducedRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hover = window.matchMedia("(hover: hover)").matches;
+    hoverRef.current = hover;
+    setCanHover(hover);
     const ctx = gsap.context(() => createLoop(0), containerRef);
     return () => ctx.revert();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,15 +68,27 @@ export function ExpertiseReveal({ sectors }: { sectors: Sector[] }) {
     createLoop(i);
   };
 
+  // On touch devices there's no hover: the first tap previews (swaps the image)
+  // rather than navigating. Tapping the already-selected sector — or the
+  // "View" button below — opens its detail page.
+  const handleClick = (e: ReactMouseEvent, i: number) => {
+    if (!canHover && active !== i) {
+      e.preventDefault();
+      preview(i);
+    }
+  };
+
   return (
-    <div ref={containerRef} className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-      <nav>
-        <ul className="flex flex-col gap-7 sm:gap-9">
+    <div ref={containerRef} className="grid items-start gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <nav className="order-2 lg:order-1">
+        <ul className="flex flex-col gap-6 sm:gap-9">
           {items.map((item, i) => (
-            <li key={item.slug} onMouseEnter={() => preview(i)}>
+            <li key={item.slug} onMouseEnter={canHover ? () => preview(i) : undefined}>
               <Link
                 href={`/expertise/${item.slug}`}
-                onFocus={() => preview(i)}
+                onClick={(e) => handleClick(e, i)}
+                onFocus={canHover ? () => preview(i) : undefined}
+                aria-current={active === i ? "true" : undefined}
                 className="group flex items-start gap-4 sm:gap-6"
               >
                 <span
@@ -90,9 +109,17 @@ export function ExpertiseReveal({ sectors }: { sectors: Sector[] }) {
             </li>
           ))}
         </ul>
+
+        {/* Mobile: tapping a name previews it; this opens the selected one. */}
+        <Link href={`/expertise/${items[active]?.slug}`} className="btn btn-dark mt-10 lg:hidden">
+          View {items[active]?.name}
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
       </nav>
 
-      <div className="relative flex items-center justify-center">
+      <div className="relative order-1 flex items-center justify-center max-lg:sticky max-lg:top-[5.5rem] max-lg:z-10 max-lg:rounded-[1.5rem] max-lg:bg-stone max-lg:py-4 lg:order-2">
         <div className="absolute size-[110%] rounded-full bg-caramel/10 blur-[110px]" aria-hidden="true" />
         <svg viewBox="0 0 500 500" className="z-10 h-auto w-full max-w-[460px] drop-shadow-xl" role="img" aria-label={items[active]?.name}>
           <defs>
