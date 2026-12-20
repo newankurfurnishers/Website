@@ -413,14 +413,27 @@ export const sections: PageSection[] = [
     page: "about", key: "pillars", label: "About: what we stand for + timeline", sort: 5,
     heading: "What we stand for.",
     body: "From a single shop on S.P. Verma Road, New Ankur Furnishers has grown into a trusted name for furnishings and interiors across Patna and Bihar — for homes, hotels, hospitals, offices and institutions.",
-    items: [
-      { title: "1984 — Where it began", text: "New Ankur Furnishers opened on S.P. Verma Road in Patna, with a simple belief: honest materials, measured well and fitted properly." },
-      { title: "Over the years — Beyond the home", text: "The same craft grew from living rooms to hotels, hospitals, schools and offices across Bihar." },
-      { title: "Today — Start to finish", text: "From the first site visit and measurement to the final fitting, every project is handled end to end by our own team." },
-    ],
   },
   {
-    page: "about", key: "concierge", label: "About: consultation CTA", sort: 6,
+    page: "about", key: "story-1", label: "About: milestone 1", sort: 6,
+    heading: "1984 — Where it began",
+    body: "New Ankur Furnishers opened on S.P. Verma Road in Patna, with a simple belief: honest materials, measured well and fitted properly.",
+    image_url: "/images/about/timeline-1.webp", image_alt: "Curtain fabric measured and cut in the workshop",
+  },
+  {
+    page: "about", key: "story-2", label: "About: milestone 2", sort: 7,
+    heading: "Over the years — Beyond the home",
+    body: "The same craft grew from living rooms to hotels, hospitals, schools and offices across Bihar.",
+    image_url: "/images/about/timeline-2.webp", image_alt: "A hotel lobby lounge furnished by New Ankur Furnishers",
+  },
+  {
+    page: "about", key: "story-3", label: "About: milestone 3", sort: 8,
+    heading: "Today — Start to finish",
+    body: "From the first site visit and measurement to the final fitting, every project is handled end to end by our own team.",
+    image_url: "/images/about/timeline-3.webp", image_alt: "Our team measuring and fitting curtains in a home",
+  },
+  {
+    page: "about", key: "concierge", label: "About: consultation CTA", sort: 9,
     eyebrow: "Visit or get in touch",
     heading: "Planning a project? Let's start with a conversation.",
     cta_label: "Make an enquiry", cta_href: "/contact",

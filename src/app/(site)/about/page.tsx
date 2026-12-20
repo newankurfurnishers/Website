@@ -24,6 +24,9 @@ export default async function AboutPage() {
   ]);
   const { intro, why, founder } = s;
   const heritage = { heritage: s.heritage, pillars: s.pillars, concierge: s.concierge };
+  const milestones = Object.values(s)
+    .filter((sec) => sec.key.startsWith("story-"))
+    .sort((a, b) => a.sort - b.sort);
 
   return (
     <>
@@ -53,7 +56,7 @@ export default async function AboutPage() {
         </section>
       )}
 
-      <HeritageSection sections={heritage} settings={settings} />
+      <HeritageSection sections={heritage} milestones={milestones} settings={settings} />
 
       {why?.items && why.items.length > 0 && (
         <section className="bg-forest text-sand">
@@ -135,13 +138,27 @@ const TIMELINE_FALLBACK: Item[] = [
 
 function HeritageSection({
   sections,
+  milestones,
   settings,
 }: {
   sections: { heritage?: PageSection; pillars?: PageSection; concierge?: PageSection };
+  milestones: PageSection[];
   settings: SiteSettings;
 }) {
   const { heritage, pillars, concierge } = sections;
-  const timeline = pillars?.items?.length ? pillars.items : TIMELINE_FALLBACK;
+  // Prefer editable milestone sections (about/story-*); fall back to the old
+  // pillars.items + bundled images if those sections aren't present.
+  const timeline =
+    milestones.length > 0
+      ? milestones.map((m) => {
+          const [era, ...rest] = (m.heading ?? "").split(" — ");
+          return { era, title: rest.join(" — "), text: m.body ?? "", img: m.image_url ?? "", alt: m.image_alt ?? "" };
+        })
+      : (pillars?.items?.length ? pillars.items : TIMELINE_FALLBACK).map((t, i) => {
+          const [era, ...rest] = t.title.split(" — ");
+          const im = TIMELINE_IMAGES[i % TIMELINE_IMAGES.length];
+          return { era, title: rest.join(" — "), text: t.text ?? "", img: im.src, alt: im.alt };
+        });
 
   return (
     <section className="bg-gradient-to-b from-[#f6efe8] to-[#f1e8dd]">
@@ -191,30 +208,27 @@ function HeritageSection({
 
           {/* Pictorial pathway timeline */}
           <ol className="relative mt-12 space-y-10 before:absolute before:bottom-6 before:left-[1.15rem] before:top-4 before:w-px before:bg-caramel/35">
-            {timeline.map((t, i) => {
-              const [era, ...rest] = t.title.split(" — ");
-              const title = rest.length ? rest.join(" — ") : "";
-              const img = TIMELINE_IMAGES[i % TIMELINE_IMAGES.length];
-              return (
-                <li key={t.title} className="relative pl-14">
-                  <span className="absolute left-0 top-1 flex size-9 items-center justify-center rounded-full bg-caramel font-display text-sand ring-4 ring-[#f3ece2]">
-                    {i + 1}
-                  </span>
+            {timeline.map((m, i) => (
+              <li key={`${m.era}-${i}`} className="relative pl-14">
+                <span className="absolute left-0 top-1 flex size-9 items-center justify-center rounded-full bg-caramel font-display text-sand ring-4 ring-[#f3ece2]">
+                  {i + 1}
+                </span>
+                {m.img && (
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-stone shadow-[0_18px_44px_-26px_rgba(41,45,40,0.55)]">
                     <Image
-                      src={img.src}
-                      alt={img.alt}
+                      src={m.img}
+                      alt={m.alt}
                       fill
                       sizes="(min-width: 1024px) 40vw, 88vw"
                       className="object-cover"
                     />
                   </div>
-                  <p className="mt-4 font-display text-caramel">{era}</p>
-                  {title && <h3 className="mt-1 font-display text-xl text-forest">{title}</h3>}
-                  {t.text && <p className="mt-2 max-w-[50ch] text-forest/70">{t.text}</p>}
-                </li>
-              );
-            })}
+                )}
+                <p className="mt-4 font-display text-caramel">{m.era}</p>
+                {m.title && <h3 className="mt-1 font-display text-xl text-forest">{m.title}</h3>}
+                {m.text && <p className="mt-2 max-w-[50ch] text-forest/70">{m.text}</p>}
+              </li>
+            ))}
           </ol>
 
           <div className="mt-14 flex flex-col gap-5 rounded-[1.25rem] bg-white/70 p-7 sm:flex-row sm:items-center sm:justify-between">
