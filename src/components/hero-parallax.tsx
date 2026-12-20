@@ -80,16 +80,25 @@ export function HeroParallax({ eyebrow, heading, body, ctaLabel, ctaHref, imageU
           )}
         </div>
 
-        {/* Light legibility scrims — kept subtle so the photo stays vivid */}
-        <div className="absolute inset-0 bg-gradient-to-r from-stone/45 via-stone/5 to-transparent lg:from-stone/30 lg:via-transparent" />
+        {/* Legibility scrims. Stronger on mobile (text sits over the busy photo);
+            kept subtle on desktop (text sits over the pale wall) so the photo stays vivid. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-stone/90 via-stone/55 to-stone/20 sm:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-stone/45 via-stone/5 to-transparent sm:block lg:from-stone/30 lg:via-transparent" />
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-stone/55 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-stone/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-1/4 bg-gradient-to-t from-stone/15 to-transparent sm:block" />
 
         {/* Content */}
         <div className="relative flex min-h-[100svh] flex-col justify-center px-5 pb-16 pt-[7rem] sm:px-10 lg:pb-24 lg:pt-[8rem] lg:pl-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] lg:pr-14">
           <div className="hero-rise max-w-[40rem]">
             {eyebrow && (
-              <p className="text-xs uppercase tracking-[0.3em] text-walnut/70 sm:text-sm">{eyebrow}</p>
+              <span className="inline-flex items-center gap-2 rounded-full bg-stone/80 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-walnut shadow-sm ring-1 ring-walnut/25 backdrop-blur-sm sm:text-sm">
+                <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M12 21V9" />
+                  <path d="M12 13c-4 0-6-3-6-6 3.5 0 6 2 6 6Z" />
+                  <path d="M12 11c3.3 0 5-2.4 5-5-3 0-5 1.8-5 5Z" />
+                </svg>
+                {eyebrow}
+              </span>
             )}
             <h1 className="font-hero mt-5 text-[clamp(2.75rem,5.2vw,5rem)] font-normal leading-[1.02] text-walnut">
               {first}

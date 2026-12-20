@@ -121,6 +121,12 @@ export default async function AboutPage() {
   );
 }
 
+const TIMELINE_IMAGES = [
+  { src: "/images/about/timeline-1.webp", alt: "Curtain fabric measured and cut in the workshop" },
+  { src: "/images/about/timeline-2.webp", alt: "A hotel lobby lounge furnished by New Ankur Furnishers" },
+  { src: "/images/about/timeline-3.webp", alt: "Our team measuring and fitting curtains in a home" },
+];
+
 const TIMELINE_FALLBACK: Item[] = [
   { title: "1984 — Where it began", text: "New Ankur Furnishers opened on S.P. Verma Road in Patna, with a simple belief: honest materials, measured well and fitted properly." },
   { title: "Over the years — Beyond the home", text: "The same craft grew from living rooms to hotels, hospitals, schools and offices across Bihar." },
@@ -183,13 +189,27 @@ function HeritageSection({
               `From a single shop on S.P. Verma Road, ${settings.business_name} has grown into a trusted name for furnishings and interiors across Patna and Bihar — for homes, hotels, hospitals, offices and institutions.`}
           </p>
 
-          <ol className="mt-12 space-y-8">
-            {timeline.map((t) => {
+          {/* Pictorial pathway timeline */}
+          <ol className="relative mt-12 space-y-10 before:absolute before:bottom-6 before:left-[1.15rem] before:top-4 before:w-px before:bg-caramel/35">
+            {timeline.map((t, i) => {
               const [era, ...rest] = t.title.split(" — ");
               const title = rest.length ? rest.join(" — ") : "";
+              const img = TIMELINE_IMAGES[i % TIMELINE_IMAGES.length];
               return (
-                <li key={t.title}>
-                  <p className="font-display text-caramel">{era}</p>
+                <li key={t.title} className="relative pl-14">
+                  <span className="absolute left-0 top-1 flex size-9 items-center justify-center rounded-full bg-caramel font-display text-sand ring-4 ring-[#f3ece2]">
+                    {i + 1}
+                  </span>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-stone shadow-[0_18px_44px_-26px_rgba(41,45,40,0.55)]">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 88vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="mt-4 font-display text-caramel">{era}</p>
                   {title && <h3 className="mt-1 font-display text-xl text-forest">{title}</h3>}
                   {t.text && <p className="mt-2 max-w-[50ch] text-forest/70">{t.text}</p>}
                 </li>

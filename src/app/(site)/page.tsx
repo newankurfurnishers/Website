@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BespokeSection } from "@/components/bespoke-section";
 import { ExpertiseGallery } from "@/components/expertise-gallery";
 import { HeroParallax } from "@/components/hero-parallax";
 import { PhilosophyAccordion } from "@/components/philosophy-accordion";
@@ -77,6 +78,9 @@ export default async function HomePage() {
           <ProductCarousel categories={categories} />
         </div>
       </section>
+
+      {/* Bespoke / custom furniture — upcoming launches */}
+      <BespokeSection />
 
       {/* Expertise & domains */}
       <section className="bg-forest-deep text-sand">
