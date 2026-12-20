@@ -96,11 +96,11 @@ export function ProductGallery({ items }: { items: GalleryItem[] }) {
                   className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-sand">
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(31,34,30,0.95)_0%,rgba(31,34,30,0.82)_28%,rgba(31,34,30,0.32)_55%,transparent_80%)]" />
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-sand [text-shadow:0_1px_12px_rgba(16,18,15,0.55)]">
                 <h3 className="font-display text-2xl leading-tight">{item.name}</h3>
                 {item.description && (
-                  <p className="mt-2 line-clamp-2 text-[0.95rem] text-sand/80">{item.description}</p>
+                  <p className="mt-2 line-clamp-2 text-[0.95rem] text-sand/90">{item.description}</p>
                 )}
                 <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-sand">
                   View range
