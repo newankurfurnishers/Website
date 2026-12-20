@@ -97,17 +97,25 @@ export function ProductGallery({ items }: { items: GalleryItem[] }) {
                 />
               )}
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(31,34,30,0.95)_0%,rgba(31,34,30,0.82)_28%,rgba(31,34,30,0.32)_55%,transparent_80%)]" />
-
-              {/* Clickability cue */}
-              <span className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-sand/15 text-sand ring-1 ring-sand/35 backdrop-blur-sm transition-colors duration-300 group-hover:bg-sand group-hover:text-forest">
-                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-
-              <h3 className="absolute inset-x-0 bottom-0 p-6 font-display text-[clamp(1.85rem,2vw+1.1rem,2.4rem)] font-semibold uppercase leading-[1.03] tracking-[0.01em] text-sand [text-shadow:0_1px_14px_rgba(16,18,15,0.6)]">
-                {item.name}
-              </h3>
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-sand [text-shadow:0_1px_12px_rgba(16,18,15,0.55)]">
+                <h3 className="font-display text-2xl leading-tight">{item.name}</h3>
+                {item.description && (
+                  <p className="mt-2 line-clamp-2 text-[0.95rem] text-sand/90">{item.description}</p>
+                )}
+                <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-sand">
+                  View range
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </div>
             </div>
           </Link>
         ))}
