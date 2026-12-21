@@ -10,6 +10,7 @@ const items = [
   { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/pages", label: "Pages" },
   { href: "/admin/about", label: "About page" },
+  { href: "/admin/launches", label: "Launch cards" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/expertise", label: "Expertise" },
   { href: "/admin/philosophy", label: "Philosophy" },
