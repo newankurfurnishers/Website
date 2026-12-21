@@ -32,7 +32,9 @@ export async function saveSection(input: SectionInput): Promise<SectionActionSta
       image_alt: input.image_alt.trim() || null,
       cta_label: input.cta_label.trim() || null,
       cta_href: input.cta_href.trim() || null,
-      items: input.items.map((it) => ({ title: it.title.trim(), text: it.text.trim() })).filter((it) => it.title),
+      items: input.items
+        .map((it) => ({ title: (it.title ?? "").trim(), text: (it.text ?? "").trim() }))
+        .filter((it) => it.title),
       published: input.published,
     })
     .eq("id", input.id);

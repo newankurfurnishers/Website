@@ -27,7 +27,7 @@ export function ItemListEditor({
         <div key={i} className="rounded-lg border border-forest/15 p-3">
           <div className="flex items-center gap-1">
             <input
-              value={it.title}
+              value={it.title ?? ""}
               onChange={(e) => update(i, { title: e.target.value })}
               placeholder="Title"
               className="admin-input font-medium"
@@ -43,7 +43,7 @@ export function ItemListEditor({
             </button>
           </div>
           <textarea
-            value={it.text}
+            value={it.text ?? ""}
             onChange={(e) => update(i, { text: e.target.value })}
             placeholder="Description"
             rows={2}
