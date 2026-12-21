@@ -29,7 +29,7 @@ export async function EnquiryBanner({
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
           <Link href={href} className="btn btn-solid">
-            Make an enquiry
+            Make an Enquiry
           </Link>
           {settings.phones[0] && (
             <a href={telHref(settings.phones[0])} className="btn btn-line text-sand">

@@ -61,7 +61,7 @@ export default async function ContactPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl">Call us</h2>
+            <h2 className="font-display text-xl">Call Us</h2>
             <ul className="mt-2 space-y-1">
               {settings.phones.map((p) => (
                 <li key={p}>

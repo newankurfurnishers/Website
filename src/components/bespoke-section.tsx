@@ -73,7 +73,7 @@ export function BespokeSection({ section, launches }: { section?: PageSection; l
 
         <div className="mt-12 flex justify-center">
           <Link href={section?.cta_href ?? "/contact?interest=Bespoke%20furniture"} className="btn btn-dark">
-            {section?.cta_label ?? "Enquire about custom furniture"}
+            {section?.cta_label ?? "Enquire about Custom Furniture"}
           </Link>
         </div>
       </div>

@@ -17,7 +17,7 @@ export async function StickyCta() {
             href="/contact"
             className="btn btn-solid min-h-12 flex-1 justify-center whitespace-nowrap px-3 text-[0.95rem]"
           >
-            Make an enquiry
+            Make an Enquiry
           </Link>
         </div>
       </div>

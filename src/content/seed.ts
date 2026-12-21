@@ -363,7 +363,7 @@ export const sections: PageSection[] = [
     heading: "Let's bring your space to life.",
     body: "Tell us what you're planning. We'll visit, measure and suggest options that suit your space and your budget.",
     image_url: img("why-dining"), image_alt: "Dining corner with ceramic pendant lamps",
-    cta_label: "Make an enquiry", cta_href: "/contact",
+    cta_label: "Make an Enquiry", cta_href: "/contact",
   },
   {
     page: "home", key: "bespoke", label: "Home: bespoke / upcoming launches", sort: 7,
@@ -374,7 +374,7 @@ export const sections: PageSection[] = [
       { title: "Sofas" }, { title: "Chairs & Accent" }, { title: "Tea Tables" }, { title: "Consoles" },
       { title: "Soft Beds" }, { title: "Centre Tables" }, { title: "Dining Sets" },
     ],
-    cta_label: "Enquire about custom furniture", cta_href: "/contact?interest=Bespoke furniture",
+    cta_label: "Enquire about Custom Furniture", cta_href: "/contact?interest=Bespoke furniture",
   },
   {
     page: "home", key: "launch-1", label: "Home: launch 1", sort: 8,
@@ -455,7 +455,7 @@ export const sections: PageSection[] = [
     page: "about", key: "concierge", label: "About: consultation CTA", sort: 9,
     eyebrow: "Visit or get in touch",
     heading: "Planning a project? Let's start with a conversation.",
-    cta_label: "Make an enquiry", cta_href: "/contact",
+    cta_label: "Make an Enquiry", cta_href: "/contact",
   },
   {
     page: "philosophy", key: "opening", label: "Philosophy: opening", sort: 1,

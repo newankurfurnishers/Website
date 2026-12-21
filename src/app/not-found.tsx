@@ -16,7 +16,7 @@ export default function NotFound() {
           Browse products
         </Link>
         <Link href="/contact" className="btn btn-line text-forest">
-          Make an enquiry
+          Make an Enquiry
         </Link>
       </div>
     </section>

@@ -116,7 +116,7 @@ export default async function HomePage() {
               {cta.body && <p className="mt-6 max-w-[40ch] text-lg text-sand/80">{cta.body}</p>}
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href={cta.cta_href ?? "/contact"} className="btn btn-solid">
-                  {cta.cta_label ?? "Make an enquiry"}
+                  {cta.cta_label ?? "Make an Enquiry"}
                 </Link>
                 {settings.phones[0] && (
                   <a href={telHref(settings.phones[0])} className="btn btn-line text-sand">

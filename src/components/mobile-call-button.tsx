@@ -15,7 +15,7 @@ export function MobileCallButton({ phones }: { phones: string[] }) {
   if (phones.length === 1) {
     return (
       <a href={telHref(phones[0])} className={`${btn} flex-1`}>
-        Call us
+        Call Us
       </a>
     );
   }
@@ -57,7 +57,7 @@ export function MobileCallButton({ phones }: { phones: string[] }) {
         onClick={() => setOpen((v) => !v)}
         className={btn}
       >
-        Call us
+        Call Us
       </button>
     </div>
   );

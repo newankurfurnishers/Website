@@ -59,7 +59,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-3">
           <Link href="/contact" className="btn btn-dark hidden min-h-11 px-5 text-[0.95rem] sm:inline-flex">
-            Make an enquiry
+            Make an Enquiry
           </Link>
           <MobileNav items={[...nav, { href: "/contact", label: "Contact" }]} />
         </div>

@@ -244,7 +244,7 @@ function HeritageSection({
               href={concierge?.cta_href ?? "/contact"}
               className="shrink-0 self-start bg-forest-deep px-6 py-4 text-center text-xs font-medium uppercase tracking-[0.18em] text-[#f4eee7] transition-colors hover:bg-forest sm:self-auto"
             >
-              {concierge?.cta_label ?? "Make an enquiry"}
+              {concierge?.cta_label ?? "Make an Enquiry"}
             </Link>
           </div>
         </div>
