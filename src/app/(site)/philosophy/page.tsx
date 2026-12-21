@@ -36,17 +36,61 @@ export default async function PhilosophyPage() {
     getCategories(),
     getSections("philosophy"),
   ]);
+  const opening = sections.opening;
   const intro = sections.intro;
   const framework = sections.framework?.items?.length ? sections.framework.items : FRAMEWORK_FALLBACK;
+  const values = opening?.items ?? [];
 
   return (
     <>
-      <section className="bg-forest text-sand">
+      {/* Company philosophy first; the five elements follow below */}
+      <section className="container-site py-20 md:py-28">
+        <div className="max-w-3xl">
+          <p className="text-walnut">{opening?.eyebrow ?? "Our philosophy"}</p>
+          <h1 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05]">
+            {opening?.heading ?? "We furnish the way we'd furnish our own home."}
+          </h1>
+          {(opening?.body ??
+            "For four decades in Patna, we've believed a home isn't furnished with objects — it's furnished with care. We choose honest materials, make pieces to suit how you actually live, and fit everything with our own team.\n\nOur approach is quiet and considered — comfort that lasts and rooms that feel balanced rather than simply filled. That belief has a name and a structure.")
+            .split("\n\n")
+            .map((para) => (
+              <p key={para.slice(0, 24)} className="mt-5 max-w-[60ch] text-lg text-forest/80">
+                {para}
+              </p>
+            ))}
+        </div>
+
+        {values.length > 0 && (
+          <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v, i) => (
+              <li key={v.title} className="border-t border-forest/15 pt-5">
+                <p className="font-display text-caramel">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-2 font-display text-lg text-forest">{v.title}</p>
+                {v.text && <p className="mt-1 text-forest/70">{v.text}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <a
+          href="#five-elements"
+          className="group mt-16 inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-walnut"
+        >
+          Our organizing idea — the five elements
+          <span className="flex size-9 items-center justify-center rounded-full border border-walnut/40 transition-colors group-hover:border-walnut group-hover:bg-walnut group-hover:text-sand">
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </a>
+      </section>
+
+      <section id="five-elements" className="scroll-mt-20 bg-forest text-sand">
         <div className="container-site py-20 md:py-28">
           <p className="text-olive">{intro?.eyebrow ?? "The brand idea"}</p>
-          <h1 className="mt-3 text-[clamp(2.8rem,6vw,5.5rem)] leading-[1.02]">
+          <h2 className="mt-3 text-[clamp(2.8rem,6vw,5.5rem)] leading-[1.02]">
             {intro?.heading ?? "Five Elements of Nature"}
-          </h1>
+          </h2>
           <p className="mt-6 font-display text-xl tracking-[0.1em] text-sand/70">
             Earth · Water · Fire · Air · Space
           </p>

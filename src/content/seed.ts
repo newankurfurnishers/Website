@@ -458,13 +458,25 @@ export const sections: PageSection[] = [
     cta_label: "Make an enquiry", cta_href: "/contact",
   },
   {
-    page: "philosophy", key: "intro", label: "Philosophy: intro", sort: 1,
+    page: "philosophy", key: "opening", label: "Philosophy: opening", sort: 1,
+    eyebrow: "Our philosophy",
+    heading: "We furnish the way we'd furnish our own home.",
+    body: "For four decades in Patna, we've believed a home isn't furnished with objects — it's furnished with care. We choose honest materials, make pieces to suit how you actually live, and fit everything with our own team, from the first measurement to the final finish.\n\nOur approach is quiet and considered: comfort that lasts, textures that age gracefully, and rooms that feel balanced rather than simply filled. That belief has a name and a structure.",
+    items: [
+      { title: "Honest materials", text: "Chosen for how they feel, wear and age — not just how they look." },
+      { title: "Made to last", text: "Comfort and craft built for years of everyday living." },
+      { title: "Rooted in nature", text: "Calm, balanced rooms drawn from the natural world." },
+      { title: "Fitted by our own team", text: "From the first measurement to the final finish." },
+    ],
+  },
+  {
+    page: "philosophy", key: "intro", label: "Philosophy: intro", sort: 2,
     eyebrow: "The brand idea",
     heading: "Five Elements of Nature",
     body: "Rooted in Indian philosophy and design tradition, the five elements are our organizing intelligence — a lens for every material we choose, every proportion we draw and every room we compose.",
   },
   {
-    page: "philosophy", key: "framework", label: "Philosophy: framework cards", sort: 2,
+    page: "philosophy", key: "framework", label: "Philosophy: framework cards", sort: 3,
     items: [
       { title: "A timeless framework", text: "Rooted in Indian philosophy and design tradition. Each element is a principle of balance, harmony and human flourishing — not a material or an aesthetic." },
       { title: "A complete philosophy", text: "Together, the five elements form a coherent lens through which every design decision, every material choice and every spatial composition is made." },
