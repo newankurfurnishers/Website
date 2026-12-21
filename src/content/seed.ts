@@ -366,6 +366,35 @@ export const sections: PageSection[] = [
     cta_label: "Make an enquiry", cta_href: "/contact",
   },
   {
+    page: "home", key: "bespoke", label: "Home: bespoke / upcoming launches", sort: 7,
+    eyebrow: "Now customising · Upcoming launches",
+    heading: "Furniture, made to your brief.",
+    body: "Bespoke and crafted as per customer requirement. We're working day and night to bring high-end, durable furniture to the people of Patna. We've started customising:",
+    items: [
+      { title: "Sofas" }, { title: "Chairs & Accent" }, { title: "Tea Tables" }, { title: "Consoles" },
+      { title: "Soft Beds" }, { title: "Centre Tables" }, { title: "Dining Sets" },
+    ],
+    cta_label: "Enquire about custom furniture", cta_href: "/contact?interest=Bespoke furniture",
+  },
+  {
+    page: "home", key: "launch-1", label: "Home: launch 1", sort: 8,
+    heading: "Accent Chairs",
+    body: "Sculptural seating on turned bases",
+    image_url: "/images/bespoke/launch-1.jpg", image_alt: "Sculptural accent chairs on turned wooden pedestal bases",
+  },
+  {
+    page: "home", key: "launch-2", label: "Home: launch 2", sort: 9,
+    heading: "Upholstered Bench",
+    body: "Soft bouclé on carved legs",
+    image_url: "/images/bespoke/launch-2.jpg", image_alt: "Upholstered bench on carved wooden legs",
+  },
+  {
+    page: "home", key: "launch-3", label: "Home: launch 3", sort: 10,
+    heading: "Carved Accents",
+    body: "Hand-worked wooden chairs",
+    image_url: "/images/bespoke/launch-3.jpg", image_alt: "Carved wooden accent chairs",
+  },
+  {
     page: "about", key: "intro", label: "About: introduction", sort: 1,
     eyebrow: "About us",
     heading: "Furnishing homes and businesses since 1984.",

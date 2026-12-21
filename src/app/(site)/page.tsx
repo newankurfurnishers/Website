@@ -18,6 +18,9 @@ export default async function HomePage() {
     getSettings(),
   ]);
   const { hero, story, philosophy, categories: catHead, sectors: secHead, cta } = s;
+  const launches = Object.values(s)
+    .filter((sec) => sec.key.startsWith("launch-"))
+    .sort((a, b) => a.sort - b.sort);
 
   return (
     <>
@@ -80,7 +83,7 @@ export default async function HomePage() {
       </section>
 
       {/* Bespoke / custom furniture — upcoming launches */}
-      <BespokeSection />
+      <BespokeSection section={s.bespoke} launches={launches} />
 
       {/* Expertise & domains */}
       <section className="bg-forest-deep text-sand">
