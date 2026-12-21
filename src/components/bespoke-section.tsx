@@ -21,23 +21,46 @@ export function BespokeSection({ section, launches }: { section?: PageSection; l
       : DEFAULT_LAUNCHES;
 
   return (
-    <section className="bg-gradient-to-b from-[#f3ece2] to-[#efe6d9]">
-      <div className="container-site py-20 md:py-28">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-walnut/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-walnut ring-1 ring-walnut/20">
-            {section?.eyebrow ?? "Now customising · Upcoming launches"}
-          </span>
-          <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.4rem)]">{section?.heading ?? "Furniture, made to your brief."}</h2>
-          <p className="mt-6 text-lg text-forest/80">
-            {section?.body ??
-              "Bespoke and crafted as per customer requirement. We're working day and night to bring high-end, durable furniture to the people of Patna. We've started customising:"}
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f3ece2] to-[#efe6d9]">
+      {/* faint motif, top-right — echoes the philosophy page */}
+      <svg
+        aria-hidden
+        viewBox="0 0 200 200"
+        className="pointer-events-none absolute -right-16 -top-14 h-[24rem] w-[24rem] text-walnut/[0.05]"
+        fill="currentColor"
+      >
+        <path d="M100 8c34 40 60 70 60 104a60 60 0 1 1-120 0c0-34 26-64 60-104Z" />
+      </svg>
+
+      <div className="container-site relative py-20 md:py-28">
+        {/* Editorial header — heading left, intro right (bottom-aligned) */}
+        <div className="grid gap-x-14 gap-y-7 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full bg-walnut/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-walnut ring-1 ring-walnut/20">
+              {section?.eyebrow ?? "Now customising · Upcoming launches"}
+            </span>
+            <h2 className="mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.05]">
+              {section?.heading ?? "Furniture, made to your brief."}
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-caramel/60 pl-5 text-lg text-forest/80">
+              {section?.body ??
+                "Bespoke and crafted as per customer requirement. We're working day and night to bring high-end, durable furniture to the people of Patna. We've started customising:"}
+            </p>
+          </div>
+        </div>
+
+        {/* What we're customising — refined tag row */}
+        <div className="mt-11">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-walnut/70">What we&rsquo;re customising</p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
             {types.map((t) => (
               <li
                 key={t}
-                className="rounded-full bg-white/70 px-4 py-2 text-[0.95rem] text-forest shadow-[inset_0_0_0_1px_rgba(94,60,43,0.18)]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.95rem] text-forest shadow-[0_1px_0_rgba(94,60,43,0.04),inset_0_0_0_1px_rgba(94,60,43,0.14)] transition-transform duration-200 hover:-translate-y-0.5"
               >
+                <span className="size-1.5 rounded-full bg-caramel" aria-hidden />
                 {t}
               </li>
             ))}
