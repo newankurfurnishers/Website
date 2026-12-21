@@ -462,6 +462,8 @@ export const sections: PageSection[] = [
     eyebrow: "Our philosophy",
     heading: "We furnish the way we'd furnish our own home.",
     body: "For four decades in Patna, we've believed a home isn't furnished with objects — it's furnished with care. We choose honest materials, make pieces to suit how you actually live, and fit everything with our own team, from the first measurement to the final finish.\n\nOur approach is quiet and considered: comfort that lasts, textures that age gracefully, and rooms that feel balanced rather than simply filled. That belief has a name and a structure.",
+    image_url: "/images/hero/living-arch.webp",
+    image_alt: "A calm, warm living room — a soft green sofa, a walnut table and an arch opening to a valley at dusk",
     items: [
       { title: "Honest materials", text: "Chosen for how they feel, wear and age — not just how they look." },
       { title: "Made to last", text: "Comfort and craft built for years of everyday living." },

@@ -44,45 +44,76 @@ export default async function PhilosophyPage() {
   return (
     <>
       {/* Company philosophy first; the five elements follow below */}
-      <section className="container-site py-20 md:py-28">
-        <div className="max-w-3xl">
-          <p className="text-walnut">{opening?.eyebrow ?? "Our philosophy"}</p>
-          <h1 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05]">
-            {opening?.heading ?? "We furnish the way we'd furnish our own home."}
-          </h1>
-          {(opening?.body ??
-            "For four decades in Patna, we've believed a home isn't furnished with objects — it's furnished with care. We choose honest materials, make pieces to suit how you actually live, and fit everything with our own team.\n\nOur approach is quiet and considered — comfort that lasts and rooms that feel balanced rather than simply filled. That belief has a name and a structure.")
-            .split("\n\n")
-            .map((para) => (
-              <p key={para.slice(0, 24)} className="mt-5 max-w-[60ch] text-lg text-forest/80">
-                {para}
-              </p>
-            ))}
-        </div>
-
-        {values.length > 0 && (
-          <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v, i) => (
-              <li key={v.title} className="border-t border-forest/15 pt-5">
-                <p className="font-display text-caramel">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-2 font-display text-lg text-forest">{v.title}</p>
-                {v.text && <p className="mt-1 text-forest/70">{v.text}</p>}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <a
-          href="#five-elements"
-          className="group mt-16 inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-walnut"
+      <section className="relative overflow-hidden">
+        {/* Warm layered background behind the opening */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(120%_120%_at_0%_0%,#efe7d9_0%,#e6d9c6_45%,#dccdb3_100%)]"
+        />
+        <svg
+          aria-hidden
+          viewBox="0 0 200 200"
+          className="pointer-events-none absolute -left-16 -top-10 -z-10 h-[22rem] w-[22rem] text-walnut/[0.07]"
+          fill="currentColor"
         >
-          Our organizing idea — the five elements
-          <span className="flex size-9 items-center justify-center rounded-full border border-walnut/40 transition-colors group-hover:border-walnut group-hover:bg-walnut group-hover:text-sand">
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </a>
+          <path d="M100 8c34 40 60 70 60 104a60 60 0 1 1-120 0c0-34 26-64 60-104Z" />
+          <path d="M100 40v128" stroke="#e6d9c6" strokeWidth="3" fill="none" />
+        </svg>
+
+        <div className="container-site py-20 md:py-28">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <p className="text-walnut">{opening?.eyebrow ?? "Our philosophy"}</p>
+              <h1 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05]">
+                {opening?.heading ?? "We furnish the way we'd furnish our own home."}
+              </h1>
+              {(opening?.body ??
+                "For four decades in Patna, we've believed a home isn't furnished with objects — it's furnished with care. We choose honest materials, make pieces to suit how you actually live, and fit everything with our own team.\n\nOur approach is quiet and considered — comfort that lasts and rooms that feel balanced rather than simply filled. That belief has a name and a structure.")
+                .split("\n\n")
+                .map((para) => (
+                  <p key={para.slice(0, 24)} className="mt-5 max-w-[56ch] text-lg text-forest/80">
+                    {para}
+                  </p>
+                ))}
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-stone shadow-[0_34px_70px_-34px_rgba(31,34,30,0.5)] ring-1 ring-forest/10">
+                <Image
+                  src={opening?.image_url ?? "/images/hero/living-arch.webp"}
+                  alt={opening?.image_alt ?? "A calm, considered living room"}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          {values.length > 0 && (
+            <ul className="mt-16 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              {values.map((v, i) => (
+                <li key={v.title} className="border-t border-forest/15 pt-5">
+                  <p className="font-display text-caramel">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-2 font-display text-lg text-forest">{v.title}</p>
+                  {v.text && <p className="mt-1 text-forest/70">{v.text}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <a
+            href="#five-elements"
+            className="group mt-16 inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-walnut"
+          >
+            Our organizing idea — the five elements
+            <span className="flex size-9 items-center justify-center rounded-full border border-walnut/40 transition-colors group-hover:border-walnut group-hover:bg-walnut group-hover:text-sand">
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
       </section>
 
       <section id="five-elements" className="scroll-mt-20 bg-forest text-sand">
